@@ -1,0 +1,99 @@
+{
+  "name": "calculator-electron",
+  "version": "1.0.0",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
+    "build": "vite build --logLevel info",
+    "preview": "vite preview",
+    "electron:start": "cross-env NODE_ENV=development electron .",
+    "electron:build": "node scripts/build.js",
+    "electron:build:win": "node scripts/build.js win",
+    "electron:build:mac": "node scripts/build.js mac",
+    "electron:build:linux": "node scripts/build.js linux",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "electron",
+    "calculator",
+    "policy"
+  ],
+  "author": "zf",
+  "license": "ISC",
+  "description": "保单号金额计算工具 - Electron应用",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.1",
+    "cross-env": "^7.0.3",
+    "electron": "^39.2.3",
+    "electron-builder": "^26.0.12",
+    "vite": "^6.4.1",
+    "wait-on": "^8.0.5"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "build": {
+    "appId": "com.calculator.policy",
+    "productName": "calculator",
+    "artifactName": "${productName}${env.BUILD_TIME}.${ext}",
+    "electronDownload": {
+      "mirror": "https://npmmirror.com/mirrors/electron/"
+    },
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "asarUnpack": [],
+    "extraResources": [],
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "files": [
+        "!node_modules/**/*"
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}${env.BUILD_TIME}.${ext}",
+      "files": [
+        "!node_modules/**/*"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "保单号金额计算工具",
+      "perMachine": false,
+      "allowElevation": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "compression": "maximum",
+    "removePackageScripts": true,
+    "npmRebuild": false
+  }
+}

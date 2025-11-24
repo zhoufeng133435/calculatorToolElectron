@@ -1,0 +1,96 @@
+.record {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  gap: 10px;
+  cursor: grab;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.record.dragging {
+  opacity: 0.8;
+  transform: scale(1.02);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  cursor: grabbing;
+  z-index: 1000;
+}
+
+.drag-handle {
+  color: #ccc;
+  cursor: grab;
+  margin-top: 5px;
+  user-select: none;
+}
+
+.record.dragging .drag-handle {
+  cursor: grabbing;
+}
+
+.record-checkbox {
+  margin-top: 5px;
+}
+
+.record-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.record-time {
+  font-size: 13px;
+  color: #888;
+}
+
+.policy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 0 15px;
+}
+
+.policy-number {
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.policy-number:hover {
+  color: #007bff;
+}
+
+.amount {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #d63384;
+  font-size: 15px;
+}
+
+.amount-input {
+  width: 120px;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.edit-area {
+  width: 100%;
+  padding: 8px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin: 5px 0;
+  resize: vertical;
+  font-family: inherit;
+}
